@@ -915,6 +915,209 @@ img {
   font-weight: 700;
 }
 
+.customer-planning-info {
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #bfc0c0;
+  border-left: 5px solid #754137;
+  background: #e7e7e7;
+  scroll-margin-top: 24px;
+}
+
+.customer-planning-info h2 {
+  margin: 0 0 10px;
+  color: #754137;
+  font-size: clamp(20px, 2.5vw, 26px);
+  line-height: 1.25;
+}
+
+.customer-planning-info p {
+  max-width: 960px;
+  margin: 0;
+  color: #343434;
+  line-height: 1.55;
+}
+
+.customer-planning-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 13px;
+  border: 1px solid #754137;
+  background: #f5f5f5;
+  color: #754137;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.customer-planning-link:hover,
+.customer-planning-link:focus-visible {
+  background: #754137;
+  color: #fffaf3;
+}
+
+.career-section {
+  margin-top: clamp(36px, 6vw, 64px);
+  padding-top: clamp(28px, 5vw, 48px);
+  border-top: 3px solid #754137;
+  scroll-margin-top: 24px;
+}
+
+.career-heading {
+  max-width: 820px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.career-kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border: 1px solid #754137;
+  background: #754137;
+  color: #fffaf3;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.career-heading h2 {
+  margin: 0;
+  color: #242424;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.15;
+}
+
+.career-heading > p:last-child {
+  max-width: 760px;
+  margin: 14px auto 0;
+  color: #343434;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.55;
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.career-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #b9b1aa;
+  border-top: 5px solid #754137;
+  background: #f1ede8;
+  box-shadow: 0 3px 10px rgba(67, 49, 41, 0.08);
+}
+
+.career-card h3 {
+  margin: 0 0 12px;
+  color: #754137;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.career-card p {
+  margin: 0 0 18px;
+  color: #2c2c2c;
+  line-height: 1.55;
+}
+
+.career-position-button {
+  width: 100%;
+  margin-top: auto !important;
+  border-color: #754137 !important;
+  background: #754137 !important;
+  color: #fffaf3 !important;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.career-position-button:hover,
+.career-position-button:focus-visible {
+  background: #5f352d !important;
+  transform: translateY(-1px);
+}
+
+.career-form-card {
+  max-width: 920px;
+  margin: 32px auto 0;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #aaa;
+  background: #e8e8e8;
+  scroll-margin-top: 24px;
+}
+
+.career-form-card h2 {
+  margin: 0 0 20px;
+  color: #754137;
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+.career-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.career-form-full { grid-column: 1 / -1; }
+
+.career-form-field label {
+  margin: 0 0 5px;
+}
+
+.career-form-field .form-field {
+  margin-top: 0;
+  border-width: 5px;
+  border-color: #aaa;
+}
+
+.career-form-field select.form-field {
+  min-height: 44px;
+}
+
+.career-file-field {
+  padding: 8px !important;
+  background: #fff;
+  cursor: pointer;
+}
+
+.career-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.career-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: #754137;
+  flex: 0 0 auto;
+}
+
+.career-submit {
+  width: auto;
+  border-color: #754137 !important;
+  background: #754137 !important;
+  color: #fffaf3 !important;
+}
+
+.career-submit:hover,
+.career-submit:focus-visible {
+  background: #5f352d !important;
+}
+
 .received-messages {
   margin-top: 24px;
   padding-top: 18px;
@@ -1101,6 +1304,11 @@ img {
 }
 
 @media (max-width: 768px) {
+  .career-grid { grid-template-columns: minmax(0, 1fr); }
+  .career-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .career-form-full { grid-column: auto; }
+  .career-submit { width: 100%; }
+
   .site-header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;

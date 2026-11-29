@@ -142,6 +142,60 @@ if (messagesToggle && messagesPanel) {
 
 if (messagesList) loadMessages();
 
+const careerSection = document.querySelector('#kariera');
+const careerPositionButtons = document.querySelectorAll('.career-position-button');
+const careerPositionSelect = document.querySelector('#job-position');
+const careerForm = document.querySelector('#job-form');
+const careerFormNote = document.querySelector('#career-form-note');
+
+careerPositionButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    if (careerPositionSelect) {
+      careerPositionSelect.value = button.dataset.position || '';
+    }
+    const target = document.querySelector('#career-form');
+    if (target) {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      target.scrollIntoView({ behavior, block: 'start' });
+      window.history.replaceState(null, '', '#career-form');
+      window.setTimeout(() => careerPositionSelect?.focus(), behavior === 'smooth' ? 500 : 0);
+    }
+  });
+});
+
+if (careerForm) {
+  careerForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const name = careerForm.elements.name.value.trim();
+    const phone = careerForm.elements.phone.value.trim();
+    const email = careerForm.elements.email.value.trim();
+    const region = careerForm.elements.region.value.trim();
+    const position = careerForm.elements.position.value;
+    const experience = careerForm.elements.experience.value.trim();
+    const attachment = careerForm.elements.attachment.files[0]?.name || 'Bez prílohy';
+    const subject = `Žiadosť o prácu - ${position || 'Nešpecifikovaná pozícia'} - ${name}`;
+    const body = [
+      `Meno a priezvisko: ${name}`,
+      `Telefónne číslo: ${phone}`,
+      `E-mail: ${email || 'Neuvedené'}`,
+      `Mesto / región: ${region || 'Neuvedené'}`,
+      `Vybraná pozícia: ${position || 'Neuvedené'}`,
+      '',
+      'Praxe a zručnosti:',
+      experience || 'Neuvedené',
+      '',
+      `Príloha: ${attachment}`
+    ].join('\n');
+
+    if (careerFormNote) {
+      careerFormNote.textContent = 'Žiadosť je pripravená. Otvorí sa e-mailová aplikácia; prílohu prosím priložte ručne k vytvorenému e-mailu.';
+      careerFormNote.className = 'form-note form-success';
+    }
+    window.location.href = `mailto:teplicanec2@stud.uniza.sk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
 if (window.location.hash) {
   const target = document.querySelector(window.location.hash);
   if (target) {
@@ -170,6 +224,9 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     '.gallery-card',
     '.contact-info',
     '.contact-card',
+    '.career-section',
+    '.career-card',
+    '.career-form-card',
     '.received-messages',
     '.table-scroll'
   ].join(', '));

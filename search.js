@@ -127,6 +127,16 @@ const siteSearchIndex = [
     label: 'Kontaktný formulár',
     href: 'kontakt.html#contact-form',
     keywords: 'napisat konzultacia objednat kontakt formular email sprava meno telefon'
+  },
+  {
+    label: 'Projektová kalkulácia a konzultácia',
+    href: 'kontakt.html#customer-planning',
+    keywords: 'cenova ponuka cenová ponuka kalkulacia kalkulácia plán plany navrh navrh projektova dokumentacia projektová dokumentácia drevo konstrukcia konzultacia'
+  },
+  {
+    label: 'Kariéra – Pridaj sa k nášmu tímu',
+    href: 'kontakt.html#kariera',
+    keywords: 'kariera kariéra práca zamestnanie tesár tesar zrubár zrubar brigáda brigada životopis zivotopis volné miesta volne miesta'
   }
 ];
 

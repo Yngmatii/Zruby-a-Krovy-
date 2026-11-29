@@ -79,6 +79,96 @@
             <p id="form-note" class="form-note" aria-live="polite"></p>
           </section>
         </div>
+
+        <section class="customer-planning-info" id="customer-planning" aria-labelledby="customer-planning-title">
+          <h2 id="customer-planning-title">Máte len hrubú predstavu, náčrt alebo projektovú dokumentáciu?</h2>
+          <p>Neváhajte nám napísať aj vtedy, ak ešte nemáte všetko do detailov premyslené. Radi s vami prekonzultujeme vaše plány, poradíme s výberom vhodného dreva či konštrukčného riešenia a pripravíme nezáväznú cenovú kalkuláciu na mieru. Ozveme sa vám čo najskôr – telefonicky alebo e-mailom, podľa toho, čo vám viac vyhovuje.</p>
+          <a class="customer-planning-link" href="#contact-form">Napísať alebo zavolať nám <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="career-section" id="kariera" aria-labelledby="career-title">
+          <div class="career-heading">
+            <p class="career-kicker">Kariéra – Pridaj sa k nášmu tímu</p>
+            <h2 id="career-title">Poctivé remeslo hľadá šikovné ruky.</h2>
+            <p>Staviame zruby a krovy srdcom. Ak máš vzťah k drevu a chuť poctivo pracovať na stavbe alebo v dielni, ozvi sa nám – šikovných ľudí radi zaškolíme.</p>
+          </div>
+
+          <div class="career-grid" aria-label="Otvorené pracovné pozície">
+            <article class="career-card">
+              <h3>Skúsený tesár / zrubár</h3>
+              <p>Samostatná práca na krovových konštrukciách a zrubových stavbách. Férové ohodnotenie podľa praxe.</p>
+              <button class="career-position-button" type="button" data-position="Skúsený tesár / zrubár">Mám záujem o túto pozíciu</button>
+            </article>
+
+            <article class="career-card">
+              <h3>Pomocný pracovník na stavbu</h3>
+              <p>Príprava materiálu, pomoc pri montáži a práca s drevom. Skúsenosti sú výhodou, chuť učiť sa podmienkou.</p>
+              <button class="career-position-button" type="button" data-position="Pomocný pracovník na stavbu">Mám záujem o túto pozíciu</button>
+            </article>
+
+            <article class="career-card">
+              <h3>Brigádnik / študent tesárstva</h3>
+              <p>Možnosť získať reálnu prax pri tradičnom remesle popri škole alebo cez sezónu.</p>
+              <button class="career-position-button" type="button" data-position="Brigádnik / študent tesárstva">Mám záujem o túto pozíciu</button>
+            </article>
+          </div>
+
+          <section class="career-form-card" id="career-form" aria-labelledby="career-form-title">
+            <h2 id="career-form-title">Žiadosť o prácu / Pracovný formulár</h2>
+            <form id="job-form">
+              <div class="career-form-grid">
+                <div class="career-form-field">
+                  <label for="job-name">Meno a priezvisko <span aria-hidden="true">*</span></label>
+                  <input class="form-field" id="job-name" name="name" type="text" autocomplete="name" required>
+                </div>
+
+                <div class="career-form-field">
+                  <label for="job-phone">Telefónne číslo <span aria-hidden="true">*</span></label>
+                  <input class="form-field" id="job-phone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+
+                <div class="career-form-field">
+                  <label for="job-email">E-mail</label>
+                  <input class="form-field" id="job-email" name="email" type="email" autocomplete="email">
+                </div>
+
+                <div class="career-form-field">
+                  <label for="job-region">Mesto / región odkiaľ si</label>
+                  <input class="form-field" id="job-region" name="region" type="text" autocomplete="address-level2">
+                </div>
+
+                <div class="career-form-field career-form-full">
+                  <label for="job-position">Vybraná pozícia</label>
+                  <select class="form-field" id="job-position" name="position">
+                    <option value="">Vyber pozíciu</option>
+                    <option value="Skúsený tesár / zrubár">Skúsený tesár / zrubár</option>
+                    <option value="Pomocný pracovník na stavbu">Pomocný pracovník na stavbu</option>
+                    <option value="Brigádnik / študent tesárstva">Brigádnik / študent tesárstva</option>
+                    <option value="Iné">Iné</option>
+                  </select>
+                </div>
+
+                <div class="career-form-field career-form-full">
+                  <label for="job-experience">Krátky popis praxe a zručností</label>
+                  <textarea class="form-field" id="job-experience" name="experience" rows="5" placeholder="Napíš nám v skratke, aké máš skúsenosti s drevom alebo na stavbe..."></textarea>
+                </div>
+
+                <div class="career-form-field career-form-full">
+                  <label for="job-attachment">Príloha – životopis alebo fotky vlastnej práce</label>
+                  <input class="form-field career-file-field" id="job-attachment" name="attachment" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                </div>
+              </div>
+
+              <label class="career-consent" for="job-consent">
+                <input id="job-consent" name="consent" type="checkbox" required>
+                <span>Súhlasím so spracovaním osobných údajov na účely vybavenia tejto pracovnej žiadosti. <span aria-hidden="true">*</span></span>
+              </label>
+
+              <button class="career-submit" type="submit">Odoslať žiadosť o prácu</button>
+            </form>
+            <p id="career-form-note" class="form-note" aria-live="polite"></p>
+          </section>
+        </section>
       </section>
     </main>
 
