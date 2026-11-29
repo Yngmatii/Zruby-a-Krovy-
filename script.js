@@ -61,6 +61,18 @@ async function loadMessages() {
 }
 
 if (contactForm) {
+  const messageField = contactForm.elements.message;
+
+  if (messageField) {
+    const resizeMessageField = () => {
+      messageField.style.height = 'auto';
+      messageField.style.height = `${Math.min(messageField.scrollHeight, 320)}px`;
+    };
+
+    messageField.addEventListener('input', resizeMessageField);
+    resizeMessageField();
+  }
+
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 

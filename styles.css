@@ -872,6 +872,13 @@ img {
   color: #222;
 }
 
+#contact-message {
+  resize: none;
+  min-height: 120px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
 .contact-card button,
 .button-link {
   display: inline-flex;
