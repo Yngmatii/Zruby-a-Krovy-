@@ -76,8 +76,8 @@ img {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
   border: 0;
   background: url("img/logo.webp") center / contain no-repeat;
   color: transparent;
@@ -1385,6 +1385,11 @@ img {
 }
 
 @media (max-width: 768px) {
+  .brand-mark {
+    width: 48px;
+    height: 48px;
+  }
+
   .home-career-banner {
     align-items: stretch;
     flex-direction: column;
@@ -1597,6 +1602,10 @@ img {
 
 @media (max-width: 480px) {
   .site-header { gap: 6px 8px; padding: 8px; }
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
   .main-nav {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
