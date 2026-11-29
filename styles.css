@@ -390,6 +390,48 @@ img {
   padding-bottom: clamp(24px, 4vw, 44px);
 }
 
+.home-career-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 14px;
+  padding: 14px clamp(16px, 3vw, 24px);
+  border: 1px solid #aaa;
+  border-left: 5px solid #754137;
+  background: #e4e4e4;
+}
+
+.home-career-banner p {
+  margin: 0;
+  color: #343434;
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.45;
+}
+
+.home-career-banner a {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid #754137;
+  background: #754137;
+  color: #fffaf3;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.home-career-banner a:hover,
+.home-career-banner a:focus-visible {
+  background: #5f352d;
+  transform: translateY(-1px);
+}
+
 .page-header { min-height: 72px; }
 
 .subpage-hero {
@@ -853,7 +895,11 @@ img {
   font-weight: 700;
 }
 
-.contact-form h2 { margin: 0 0 18px; font-size: 22px; }
+.contact-form h2 {
+  margin: 0 0 20px;
+  color: #754137;
+  font-size: clamp(22px, 3vw, 28px);
+}
 
 .contact-form label {
   display: block;
@@ -896,6 +942,21 @@ img {
 .contact-card button:hover,
 .button-link:hover,
 .button-link:focus-visible { background: #fff; }
+
+.contact-form button[type="submit"] {
+  display: flex;
+  min-height: 44px;
+  margin: 16px 0 0;
+  border-color: #754137 !important;
+  background: #754137 !important;
+  color: #fffaf3 !important;
+  padding: 10px 18px;
+}
+
+.contact-form button[type="submit"]:hover,
+.contact-form button[type="submit"]:focus-visible {
+  background: #5f352d !important;
+}
 
 .form-note { margin-top: 12px !important; }
 
@@ -1308,6 +1369,14 @@ img {
 }
 
 @media (max-width: 768px) {
+  .home-career-banner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .home-career-banner a { width: 100%; }
+
   .career-grid { grid-template-columns: minmax(0, 1fr); }
   .career-form-grid { grid-template-columns: minmax(0, 1fr); }
   .career-form-full { grid-column: auto; }
@@ -1414,13 +1483,15 @@ img {
   .subpage-hero .page-lead { padding: 12px 18px; }
 
   .hero-home {
-    min-height: 520px;
-    padding: 28px 16px 88px;
+    min-height: 360px;
+    padding: 24px 16px 76px;
   }
   .hero-home .subpage-hero-panel {
     width: calc(100% - 32px);
     max-width: 650px;
-    margin: 0 16px;
+    margin: 0 auto;
+    align-items: flex-start;
+    text-align: left;
   }
   .hero-home .hero-badges {
     top: auto;
@@ -1428,7 +1499,9 @@ img {
     bottom: 16px;
     left: 16px;
     flex-direction: row;
+    align-items: stretch;
     gap: 8px;
+    margin: 0;
     transform: none;
   }
   .hero-home .hero-badge {
@@ -1536,16 +1609,16 @@ img {
   }
   .subpage-hero .page-lead { padding: 10px 13px; font-size: 14px; }
   .hero-home {
-    min-height: 560px;
-    padding: 24px 12px 88px;
+    min-height: 340px;
+    padding: 20px 12px 68px;
   }
   .hero-home .subpage-hero-panel {
     width: calc(100% - 32px);
-    margin: 0 16px;
+    margin: 0 auto;
   }
   .hero-home .page-title { font-size: clamp(24px, 5.8vw, 28px); }
   .hero-home .page-lead { font-size: 14px; }
-  .hero-home .hero-badges { right: 12px; bottom: 12px; left: 12px; gap: 6px; }
+  .hero-home .hero-badges { right: 12px; bottom: 12px; left: 12px; gap: 8px; }
   .hero-home .hero-badge { min-height: 44px; padding: 8px 4px; font-size: 12px; }
 
   .page-content { padding: 20px 12px; }
@@ -1923,6 +1996,25 @@ html.motion-enabled .motion-item.is-visible {
   background: #a90000;
 }
 
+.site-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-footer-career {
+  border: 1px solid #fff;
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.site-footer-career:hover,
+.site-footer-career:focus-visible {
+  background: #a90000;
+}
+
 @media (max-width: 768px) {
   .site-footer-inner {
     grid-template-columns: minmax(0, 1fr);
@@ -1937,5 +2029,22 @@ html.motion-enabled .motion-item.is-visible {
 
   .site-footer-cta {
     justify-self: start;
+  }
+
+  .site-footer-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .site-footer-actions .site-footer-cta {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
   }
 }

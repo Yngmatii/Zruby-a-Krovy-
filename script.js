@@ -224,6 +224,7 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     '.gallery-card',
     '.contact-info',
     '.contact-card',
+    '.home-career-banner',
     '.career-section',
     '.career-card',
     '.career-form-card',
