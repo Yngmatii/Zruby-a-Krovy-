@@ -74,30 +74,11 @@ if (contactForm) {
   }
 
   contactForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
     if (!supabaseClient) {
-      const name = contactForm.elements.name.value.trim();
-      const email = contactForm.elements.email.value.trim();
-      const phone = contactForm.elements.phone.value.trim();
-      const message = contactForm.elements.message.value.trim();
-      const subject = `Správa z webu - ${name}`;
-      const body = [
-        `Meno a priezvisko: ${name}`,
-        `Email: ${email}`,
-        `Telefón: ${phone}`,
-        '',
-        message
-      ].join('\n');
-      const mailtoUrl = `mailto:teplicanec2@stud.uniza.sk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      if (formNote) {
-        formNote.textContent = 'Otvorila sa e-mailová aplikácia. Správu odošlite jej tlačidlom.';
-        formNote.className = 'form-note form-success';
-      }
-      window.location.href = mailtoUrl;
       return;
     }
+
+    event.preventDefault();
 
     const message = {
       meno: contactForm.elements.name.value.trim(),
@@ -173,39 +154,6 @@ careerPositionButtons.forEach((button) => {
     }
   });
 });
-
-if (careerForm) {
-  careerForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const name = careerForm.elements.name.value.trim();
-    const phone = careerForm.elements.phone.value.trim();
-    const email = careerForm.elements.email.value.trim();
-    const region = careerForm.elements.region.value.trim();
-    const position = careerForm.elements.position.value;
-    const experience = careerForm.elements.experience.value.trim();
-    const attachment = careerForm.elements.attachment.files[0]?.name || 'Bez prílohy';
-    const subject = `Žiadosť o prácu - ${position || 'Nešpecifikovaná pozícia'} - ${name}`;
-    const body = [
-      `Meno a priezvisko: ${name}`,
-      `Telefónne číslo: ${phone}`,
-      `E-mail: ${email || 'Neuvedené'}`,
-      `Mesto / región: ${region || 'Neuvedené'}`,
-      `Vybraná pozícia: ${position || 'Neuvedené'}`,
-      '',
-      'Praxe a zručnosti:',
-      experience || 'Neuvedené',
-      '',
-      `Príloha: ${attachment}`
-    ].join('\n');
-
-    if (careerFormNote) {
-      careerFormNote.textContent = 'Žiadosť je pripravená. Otvorí sa e-mailová aplikácia; prílohu prosím priložte ručne k vytvorenému e-mailu.';
-      careerFormNote.className = 'form-note form-success';
-    }
-    window.location.href = `mailto:teplicanec2@stud.uniza.sk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-}
 
 if (window.location.hash) {
   const target = document.querySelector(window.location.hash);

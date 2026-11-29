@@ -65,7 +65,10 @@
 
           <section class="contact-card contact-form">
             <h2>Formulár</h2>
-            <form id="contact-form">
+            <form id="contact-form" action="https://formsubmit.co/teplicanec2@stud.uniza.sk" method="post">
+              <input type="hidden" name="_subject" value="Nová správa z webu Zruby a Krovy">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
               <label for="contact-name">Meno a priezvisko</label>
               <input class="form-field" id="contact-name" name="name" type="text" autocomplete="name" required>
               <label for="contact-email">Váš email</label>
@@ -115,7 +118,10 @@
 
           <section class="career-form-card" id="career-form" aria-labelledby="career-form-title">
             <h2 id="career-form-title">Žiadosť o prácu / Pracovný formulár</h2>
-            <form id="job-form">
+            <form id="job-form" action="https://formsubmit.co/teplicanec2@stud.uniza.sk" method="post" enctype="multipart/form-data">
+              <input type="hidden" name="_subject" value="Nová pracovná žiadosť zo stránky Zruby a Krovy">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
               <div class="career-form-grid">
                 <div class="career-form-field">
                   <label for="job-name">Meno a priezvisko <span aria-hidden="true">*</span></label>
