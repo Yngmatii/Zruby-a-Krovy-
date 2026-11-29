@@ -147,6 +147,17 @@ const careerPositionButtons = document.querySelectorAll('.career-position-button
 const careerPositionSelect = document.querySelector('#job-position');
 const careerForm = document.querySelector('#job-form');
 const careerFormNote = document.querySelector('#career-form-note');
+const careerExperienceField = document.querySelector('#job-experience');
+
+if (careerExperienceField) {
+  const resizeExperienceField = () => {
+    careerExperienceField.style.height = 'auto';
+    careerExperienceField.style.height = `${careerExperienceField.scrollHeight}px`;
+  };
+
+  careerExperienceField.addEventListener('input', resizeExperienceField);
+  resizeExperienceField();
+}
 
 careerPositionButtons.forEach((button) => {
   button.addEventListener('click', () => {

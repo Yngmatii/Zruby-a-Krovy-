@@ -787,7 +787,17 @@ img {
   line-height: 1.65;
 }
 
-.wood-grid { margin-bottom: 28px; }
+.wood-grid {
+  display: block;
+  columns: 2;
+  column-gap: 18px;
+  margin-bottom: 28px;
+}
+
+.wood-grid .wood-card {
+  break-inside: avoid;
+  margin-bottom: 18px;
+}
 
 .wood-details {
   margin-top: 14px;
@@ -1131,13 +1141,19 @@ img {
 .career-form-full { grid-column: 1 / -1; }
 
 .career-form-field label {
-  margin: 0 0 5px;
+  display: block;
+  margin: 0 0 12px;
 }
 
 .career-form-field .form-field {
   margin-top: 0;
   border-width: 5px;
   border-color: #aaa;
+}
+
+.career-form-field textarea.form-field {
+  resize: none;
+  overflow-y: hidden;
 }
 
 .career-form-field select.form-field {
@@ -1527,9 +1543,15 @@ img {
   .about-layout,
   .info-grid,
   .service-grid,
-  .wood-grid,
   .contact-grid,
   .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .wood-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .wood-grid .wood-card { margin-bottom: 0; }
 
   .table-scroll { margin-top: 20px; }
   .wood-table {
