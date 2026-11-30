@@ -98,6 +98,163 @@
           </article>
         </div>
 
+        <section class="wood-calculator" id="wood-calculator" aria-labelledby="wood-calculator-title">
+          <div class="wood-calculator-heading">
+            <p class="wood-calculator-kicker">Orientačný cenový odhad</p>
+            <h2 id="wood-calculator-title">Kalkulačka zrubu podľa druhu dreva</h2>
+            <p>Vyberte si drevinu, rozmer stavby a stupeň dokončenia – získate okamžitý orientačný odhad ceny podľa slovenských cien realizácie.</p>
+          </div>
+
+          <div class="wood-calculator-layout">
+            <form class="wood-calculator-form" id="wood-calculator-form">
+              <section class="calculator-section">
+                <h3 class="calculator-section-title">Druh dreva</h3>
+                <div class="wood-choice-grid">
+                  <label class="wood-choice">
+                    <input type="radio" name="wood" value="Smrek" data-factor="1.00" checked>
+                    <span class="wood-choice-body">
+                      <strong>Smrek</strong>
+                      <small>Ľahké, dobre spracovateľné drevo s výborným pomerom ceny a izolácie</small>
+                    </span>
+                  </label>
+                  <label class="wood-choice">
+                    <input type="radio" name="wood" value="Smrekovec" data-factor="1.24">
+                    <span class="wood-choice-body">
+                      <strong>Smrekovec</strong>
+                      <small>Odolné a pevné drevo s prirodzenou trvanlivosťou</small>
+                    </span>
+                  </label>
+                  <label class="wood-choice">
+                    <input type="radio" name="wood" value="Borovica" data-factor="1.10">
+                    <span class="wood-choice-body">
+                      <strong>Borovica</strong>
+                      <small>Pružné a stabilné drevo s výraznou kresbou</small>
+                    </span>
+                  </label>
+                  <label class="wood-choice">
+                    <input type="radio" name="wood" value="Dub" data-factor="1.45">
+                    <span class="wood-choice-body">
+                      <strong>Dub</strong>
+                      <small>Tvrdé, mimoriadne odolné prémiové drevo s atraktívnou kresbou</small>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="calculator-section">
+                <h3 class="calculator-section-title">Úžitková plocha zrubu</h3>
+                <div class="calculator-range-row">
+                  <input id="area-range" type="range" min="30" max="220" value="85" step="1" aria-label="Úžitková plocha zrubu">
+                  <label class="number-with-unit" for="area-number">
+                    <input id="area-number" type="number" min="30" max="220" value="85" inputmode="numeric">
+                    <span>m²</span>
+                  </label>
+                </div>
+                <div class="range-labels" aria-hidden="true"><span>30 m²</span><span>220 m²</span></div>
+              </section>
+
+              <section class="calculator-section">
+                <h3 class="calculator-section-title">Stupeň dokončenia</h3>
+                <div class="option-choice-grid">
+                  <label class="option-choice">
+                    <input type="radio" name="completion" value="Zrubový skelet" data-rate="420">
+                    <span><strong>Zrubový skelet</strong><small>420 €/m² · konštrukcia, krov a montáž</small></span>
+                  </label>
+                  <label class="option-choice">
+                    <input type="radio" name="completion" value="Holostavba" data-rate="690" checked>
+                    <span><strong>Holostavba</strong><small>690 €/m² · skelet + krytina, okná, dvere a nátery</small></span>
+                  </label>
+                  <label class="option-choice">
+                    <input type="radio" name="completion" value="Zrub na kľúč" data-rate="1350">
+                    <span><strong>Zrub na kľúč</strong><small>1 350 €/m² · kompletné celoročné bývanie</small></span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="calculator-section">
+                <h3 class="calculator-section-title">Hrúbka steny / priemer guľatiny</h3>
+                <div class="option-choice-grid three-options">
+                  <label class="option-choice">
+                    <input type="radio" name="thickness" value="24–26 cm" data-factor="0.94">
+                    <span><strong>24–26 cm</strong><small>koeficient 0.94</small></span>
+                  </label>
+                  <label class="option-choice">
+                    <input type="radio" name="thickness" value="28–32 cm" data-factor="1" checked>
+                    <span><strong>28–32 cm</strong><small>koeficient 1.00</small></span>
+                  </label>
+                  <label class="option-choice">
+                    <input type="radio" name="thickness" value="35+ cm / BSH hranol" data-factor="1.14">
+                    <span><strong>35+ cm / BSH hranol</strong><small>koeficient 1.14</small></span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="calculator-section">
+                <h3 class="calculator-section-title">Typ stavby</h3>
+                <div class="option-choice-grid two-options">
+                  <label class="option-choice">
+                    <input type="radio" name="floors" value="Prízemný zrub" data-factor="1" checked>
+                    <span><strong>Prízemný zrub</strong><small>koeficient 1.00</small></span>
+                  </label>
+                  <label class="option-choice">
+                    <input type="radio" name="floors" value="S obytným podkrovím" data-factor="1.08">
+                    <span><strong>S obytným podkrovím</strong><small>koeficient 1.08</small></span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="calculator-section">
+                <h3 class="calculator-section-title">Zastrešená terasa</h3>
+                <div class="calculator-range-row">
+                  <input id="terrace-range" type="range" min="0" max="50" value="15" step="1" aria-label="Plocha zastrešenej terasy">
+                  <label class="number-with-unit" for="terrace-number">
+                    <input id="terrace-number" type="number" min="0" max="50" value="15" inputmode="numeric">
+                    <span>m²</span>
+                  </label>
+                </div>
+                <div class="range-labels" aria-hidden="true"><span>0 m²</span><span>50 m² · 230 €/m²</span></div>
+              </section>
+
+              <section class="calculator-section">
+                <h3 class="calculator-section-title">Doplnky</h3>
+                <div class="calculator-check-grid">
+                  <label class="calculator-check">
+                    <input id="chimney" type="checkbox" value="3200">
+                    <span><strong>Komín a príprava na krb</strong><small>+3 200 €</small></span>
+                  </label>
+                  <label class="calculator-check">
+                    <input id="delivery" type="checkbox" value="2400" checked>
+                    <span><strong>Doprava a montážny žeriav v rámci SR</strong><small>+2 400 €</small></span>
+                  </label>
+                </div>
+              </section>
+            </form>
+
+            <aside class="wood-calculator-result" aria-live="polite" aria-atomic="true">
+              <div class="result-heading">
+                <p>Orientačný odhad</p>
+                <fieldset class="vat-switch" aria-label="Výpočet ceny s DPH alebo bez DPH">
+                  <legend class="visually-hidden">Výpočet ceny s DPH alebo bez DPH</legend>
+                  <label><input type="radio" name="vat" value="without" checked><span>Bez DPH</span></label>
+                  <label><input type="radio" name="vat" value="with"><span>S DPH 23 %</span></label>
+                </fieldset>
+              </div>
+
+              <div class="price-range" id="price-range">—</div>
+              <p class="price-caption" id="price-caption">Cenové rozpätie ± 8 %</p>
+
+              <dl class="price-breakdown">
+                <div><dt>Drevostavba</dt><dd id="building-price">—</dd></div>
+                <div><dt>Zastrešená terasa</dt><dd id="terrace-price">—</dd></div>
+                <div><dt>Doplnky</dt><dd id="additions-price">—</dd></div>
+              </dl>
+
+              <p class="calculator-note">Orientačný odhad podľa cien na Slovensku. Nezahŕňa základovú dosku a prípojky sietí.</p>
+              <a class="calculator-quote-button" id="calculator-quote-button" href="kontakt.html#contact-form">Chcem presnú cenovú ponuku na túto zostavu</a>
+            </aside>
+          </div>
+        </section>
+
         <div class="table-scroll" role="region" aria-label="Porovnanie vlastností drevín" tabindex="0">
           <table class="wood-table">
             <thead>

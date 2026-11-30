@@ -71,6 +71,25 @@ if (contactForm) {
 
     messageField.addEventListener('input', resizeMessageField);
     resizeMessageField();
+
+    const calculatorParams = new URLSearchParams(window.location.search);
+    if (calculatorParams.has('calculation')) {
+      const calculationLines = [
+        'Zostava z kalkulačky zrubu:',
+        `Druh dreva: ${calculatorParams.get('wood') || '-'}`,
+        `Úžitková plocha: ${calculatorParams.get('area') || '-'} m²`,
+        `Stupeň dokončenia: ${calculatorParams.get('completion') || '-'}`,
+        `Hrúbka steny: ${calculatorParams.get('thickness') || '-'}`,
+        `Typ stavby: ${calculatorParams.get('floors') || '-'}`,
+        `Zastrešená terasa: ${calculatorParams.get('terrace') || '-'} m²`,
+        `Komín a príprava na krb: ${calculatorParams.get('chimney') || '-'}`,
+        `Doprava a montážny žeriav: ${calculatorParams.get('delivery') || '-'}`,
+        `Zobrazenie ceny: ${calculatorParams.get('vat') || '-'}`,
+        `Orientačný odhad: ${calculatorParams.get('low') || '-'} – ${calculatorParams.get('high') || '-'}`
+      ];
+      messageField.value = calculationLines.join('\n');
+      resizeMessageField();
+    }
   }
 
   contactForm.addEventListener('submit', async (event) => {
@@ -304,6 +323,124 @@ document.querySelectorAll('img').forEach((image) => {
     image.alt ? `${image.alt} – otvoriť na celú obrazovku` : 'Otvoriť obrázok na celú obrazovku'
   );
 });
+
+const woodCalculatorForm = document.querySelector('#wood-calculator-form');
+
+if (woodCalculatorForm) {
+  const areaRange = document.querySelector('#area-range');
+  const areaNumber = document.querySelector('#area-number');
+  const terraceRange = document.querySelector('#terrace-range');
+  const terraceNumber = document.querySelector('#terrace-number');
+  const chimney = document.querySelector('#chimney');
+  const delivery = document.querySelector('#delivery');
+  const vatSwitch = document.querySelector('.vat-switch');
+  const priceRange = document.querySelector('#price-range');
+  const priceCaption = document.querySelector('#price-caption');
+  const buildingPrice = document.querySelector('#building-price');
+  const terracePrice = document.querySelector('#terrace-price');
+  const additionsPrice = document.querySelector('#additions-price');
+  const quoteButton = document.querySelector('#calculator-quote-button');
+
+  const selectedInput = (name) => woodCalculatorForm.querySelector(`input[name="${name}"]:checked`);
+  const selectedFactor = (name) => Number(selectedInput(name)?.dataset.factor || 1);
+
+  const clampedNumber = (value, minimum, maximum, fallback) => {
+    const parsed = Number(value);
+    if (!Number.isFinite(parsed)) return fallback;
+    return Math.min(maximum, Math.max(minimum, parsed));
+  };
+
+  const roundedHundreds = (value) => Math.round(value / 100) * 100;
+  const formatEuro = (value) => new Intl.NumberFormat('sk-SK', {
+    maximumFractionDigits: 0
+  }).format(value) + ' €';
+
+  const syncRange = (range, number) => {
+    number.value = range.value;
+  };
+
+  const syncNumber = (range, number) => {
+    if (number.value === '') return;
+    const parsed = Number(number.value);
+    if (!Number.isFinite(parsed)) return;
+    range.value = clampedNumber(parsed, Number(range.min), Number(range.max), Number(range.value));
+  };
+
+  const normalizeNumber = (range, number) => {
+    syncNumber(range, number);
+    number.value = range.value;
+  };
+
+  const updateCalculator = () => {
+    const area = Number(areaRange.value);
+    const terraceArea = Number(terraceRange.value);
+    const completion = selectedInput('completion');
+    const wood = selectedInput('wood');
+    const thickness = selectedInput('thickness');
+    const floors = selectedInput('floors');
+    const vatChoice = vatSwitch.querySelector('input[name="vat"]:checked');
+
+    woodCalculatorForm.querySelectorAll('.wood-choice, .option-choice, .calculator-check').forEach((choice) => {
+      const input = choice.querySelector('input');
+      choice.classList.toggle('is-selected', Boolean(input?.checked));
+    });
+
+    const rate = Number(completion?.dataset.rate || 690);
+    const woodFactor = Number(wood?.dataset.factor || 1);
+    const thicknessFactor = selectedFactor('thickness');
+    const floorFactor = selectedFactor('floors');
+    const buildingCost = area * rate * woodFactor * thicknessFactor * floorFactor;
+    const terraceCost = terraceArea * 230;
+    const chimneyCost = chimney.checked ? 3200 : 0;
+    const deliveryCost = delivery.checked ? 2400 : 0;
+    const additionsCost = chimneyCost + deliveryCost;
+    const baseCost = buildingCost + terraceCost + additionsCost;
+    const vatMultiplier = vatChoice?.value === 'with' ? 1.23 : 1;
+
+    const lowValue = roundedHundreds(baseCost * 0.92 * vatMultiplier);
+    const highValue = roundedHundreds(baseCost * 1.08 * vatMultiplier);
+    const displayedBuilding = buildingCost * vatMultiplier;
+    const displayedTerrace = terraceCost * vatMultiplier;
+    const displayedAdditions = additionsCost * vatMultiplier;
+
+    priceRange.textContent = `${formatEuro(lowValue)} – ${formatEuro(highValue)}`;
+    priceCaption.textContent = vatChoice?.value === 'with'
+      ? 'Cenové rozpätie ± 8 % · cena s DPH 23 %'
+      : 'Cenové rozpätie ± 8 % · cena bez DPH';
+    buildingPrice.textContent = formatEuro(displayedBuilding);
+    terracePrice.textContent = formatEuro(displayedTerrace);
+    additionsPrice.textContent = formatEuro(displayedAdditions);
+
+    const params = new URLSearchParams({
+      calculation: '1',
+      wood: wood?.value || 'Smrek',
+      area: String(area),
+      completion: completion?.value || 'Holostavba',
+      thickness: thickness?.value || '28–32 cm',
+      floors: floors?.value || 'Prízemný zrub',
+      terrace: String(terraceArea),
+      chimney: chimney.checked ? 'Áno (+3 200 €)' : 'Nie',
+      delivery: delivery.checked ? 'Áno (+2 400 €)' : 'Nie',
+      vat: vatChoice?.value === 'with' ? 'S DPH 23 %' : 'Bez DPH',
+      low: formatEuro(lowValue),
+      high: formatEuro(highValue)
+    });
+    quoteButton.href = `kontakt.html?${params.toString()}#contact-form`;
+  };
+
+  areaRange.addEventListener('input', () => syncRange(areaRange, areaNumber));
+  areaNumber.addEventListener('input', () => syncNumber(areaRange, areaNumber));
+  areaNumber.addEventListener('change', () => normalizeNumber(areaRange, areaNumber));
+  terraceRange.addEventListener('input', () => syncRange(terraceRange, terraceNumber));
+  terraceNumber.addEventListener('input', () => syncNumber(terraceRange, terraceNumber));
+  terraceNumber.addEventListener('change', () => normalizeNumber(terraceRange, terraceNumber));
+
+  woodCalculatorForm.addEventListener('input', updateCalculator);
+  woodCalculatorForm.addEventListener('change', updateCalculator);
+  vatSwitch.addEventListener('input', updateCalculator);
+  vatSwitch.addEventListener('change', updateCalculator);
+  updateCalculator();
+}
 
 closeImageLightbox.addEventListener('click', () => imageLightbox.close());
 imageLightbox.addEventListener('click', (event) => {
